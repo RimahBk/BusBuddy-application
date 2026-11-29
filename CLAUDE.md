@@ -9,7 +9,7 @@ BusBuddy: a bus-tracking web app for commuters from the Chouf to LIU Cola (a stu
 ## Running
 
 - Serve `busbuddy-web/` over HTTP (`npx serve` from inside it, or VS Code Live Server). Don't open the files with `file://`, because auth and geolocation need a real `http://localhost` origin.
-- `js/config.js` ships with `DEMO_MODE: true`, so every page runs offline on sample data with no Supabase needed. Demo logins accept any password: `rami@busbuddy.test` (passenger), `driver@busbuddy.test` (driver), `admin@busbuddy.test` (admin).
+- `js/config.js` is set to `DEMO_MODE: false` and points at the project's real Supabase project (`mjlslscdnvklbrqiveit`, publishable key only), so register, login and all data go to that database. Set `DEMO_MODE: true` to run offline on sample data instead; demo logins then accept any password: `rami@busbuddy.test` (passenger), `driver@busbuddy.test` (driver), `admin@busbuddy.test` (admin). The database password and `sb_secret_` key must never be committed.
 - The database lives entirely in `supabase/schema.sql`. It is written for a **new, empty** project: paste it into the Supabase SQL Editor and run it. It is not a migration and is not idempotent.
 - `package.json` only exists so that Vercel installs `@supabase/supabase-js` for `api/admin.js`. The front end does not use npm.
 
